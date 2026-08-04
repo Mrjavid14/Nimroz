@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه لوازم خیاطی بزرگ نیمروز | لوازم تزئینی و خیاطی</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c9a227;
+            --gold-dark: #a08020;
+            --rose: #b76e79;
+            --rose-dark: #8e4a55;
+            --bg: #faf8f5;
+            --card: #ffffff;
+            --text: #2d2d2d;
+            --text-light: #666;
+            --border: #e8e0d5;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+        }
+        header {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            color: white;
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1.2rem; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.3rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+        .logo span { color: var(--gold); }
+        .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+        .nav-links a { color: rgba(255,255,255,0.9); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+        .menu-toggle { display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-slider {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 1rem;
+            scrollbar-width: none;
+        }
+        .hero-slider::-webkit-scrollbar { display: none; }
+        .hero-slide {
+            flex: 0 0 300px;
+            scroll-snap-align: start;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .hero-slide img { width: 100%; height: 300px; object-fit: cover; display: block; }
+        .hero-content {
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        .hero-content h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+        .hero-content h1 span { color: var(--gold); }
+        .hero-content p { color: rgba(255,255,255,0.8); max-width: 600px; margin: 0 auto 1.5rem; }
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(201,162,39,0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,162,39,0.4); }
+        .btn-whatsapp {
+            background: #25d366;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .features { padding: 3rem 0; background: white; }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+        .feature-card {
+            text-align: center;
+            padding: 1.8rem 1.2rem;
+            border-radius: 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-color: var(--gold); }
+        .feature-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+        .feature-card h3 { font-size: 1.05rem; margin-bottom: 0.3rem; color: var(--text); }
+        .feature-card p { font-size: 0.9rem; color: var(--text-light); }
+        .products { padding: 3rem 0; }
+        .section-title { text-align: center; font-size: 1.8rem; margin-bottom: 0.4rem; }
+        .section-title span { color: var(--gold-dark); }
+        .section-subtitle { text-align: center; color: var(--text-light); margin-bottom: 2rem; font-size: 0.95rem; }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+        .product-card {
+            background: var(--card);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+        }
+        .product-card:hover { transform: translateY(-6px); box-shadow: 0 15px 35px rgba(0,0,0,0.12); }
+        .product-img {
+            height: 260px;
+            background: #f5f0e8;
+            overflow: hidden;
+            position: relative;
+        }
+        .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .product-card:hover .product-img img { transform: scale(1.08); }
+        .product-badge {
+            position: absolute;
+            top: 0.8rem;
+            right: 0.8rem;
+            background: var(--rose);
+            color: white;
+            padding: 0.25rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .product-info { padding: 1.2rem; }
+        .product-info h3 { font-size: 1rem; margin-bottom: 0.4rem; color: var(--text); }
+        .product-desc { color: var(--text-light); font-size: 0.85rem; margin-bottom: 1rem; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; }
+        .price { font-size: 1.1rem; font-weight: 700; color: var(--gold-dark); }
+        .btn-small {
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: background 0.3s;
+        }
+        .btn-small:hover { background: var(--gold-dark); }
+        .gallery { padding: 3rem 0; background: white; }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 0.8rem;
+        }
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            height: 220px;
+            position: relative;
+            cursor: pointer;
+        }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .about { padding: 3rem 0; background: linear-gradient(135deg, #f5f0e8 0%, #faf8f5 100%); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+        .about-text h2 { font-size: 1.6rem; margin-bottom: 1rem; }
+        .about-text h2 span { color: var(--gold-dark); }
+        .about-text p { color: var(--text-light); margin-bottom: 1rem; line-height: 2; }
+        .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+        .stat { text-align: center; background: white; padding: 1.2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .stat-number { font-size: 1.6rem; font-weight: 700; color: var(--gold-dark); }
+        .stat-label { font-size: 0.85rem; color: var(--text-light); }
+        .about-img { border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: 350px; }
+        .about-img img { width: 100%; height: 100%; object-fit: cover; }
+        .contact { padding: 3rem 0; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+        .contact-info h3 { margin-bottom: 1.2rem; font-size: 1.2rem; }
+        .contact-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.2rem; padding: 1rem; background: var(--bg); border-radius: 12px; border-right: 3px solid var(--gold); }
+        .contact-item .icon { font-size: 1.5rem; }
+        .contact-item div strong { display: block; margin-bottom: 0.2rem; color: var(--text); }
+        .contact-item div span, .contact-item div a { color: var(--text-light); text-decoration: none; font-size: 0.9rem; }
+        .contact-item div a:hover { color: var(--gold-dark); }
+        .contact-form { background: white; padding: 1.8rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid var(--border); }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: 0.4rem; font-weight: 500; font-size: 0.9rem; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 0.7rem 1rem; border: 2px solid var(--border);
+            border-radius: 10px; font-family: inherit; font-size: 0.95rem; transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); }
+        .form-group textarea { min-height: 100px; resize: vertical; }
+        footer { background: #1a1a1a; color: white; padding: 2.5rem 0 1.2rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-bottom: 1.5rem; }
+        .footer-col h4 { margin-bottom: 0.8rem; font-size: 1rem; color: var(--gold); }
+        .footer-col p, .footer-col a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; line-height: 2; display: block; }
+        .footer-col a:hover { color: white; }
+        .social-links { display: flex; gap: 0.8rem; margin-top: 1rem; }
+        .social-links a {
+            width: 40px; height: 40px; background: rgba(255,255,255,0.1);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: white; text-decoration: none; transition: all 0.3s;
+        }
+        .social-links a:hover { background: var(--gold); transform: translateY(-3px); }
+        .copyright { text-align: center; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+            z-index: 9999;
+            text-decoration: none;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 25px rgba(37,211,102,0.5); }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+            50% { box-shadow: 0 4px 30px rgba(37,211,102,0.7); }
+        }
+        .scroll-top {
+            position: fixed; bottom: 1.5rem; right: 1.5rem;
+            width: 45px; height: 45px; background: var(--gold);
+            color: white; border: none; border-radius: 50%;
+            cursor: pointer; font-size: 1.2rem; opacity: 0;
+            transition: all 0.3s; z-index: 999;
+        }
+        .scroll-top.visible { opacity: 1; }
+        .scroll-top:hover { background: var(--gold-dark); }
+        .toast {
+            position: fixed; bottom: 6rem; right: 1.5rem;
+            background: #1a1a1a; color: white; padding: 1rem 1.5rem;
+            border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transform: translateY(100px); opacity: 0;
+            transition: all 0.4s; z-index: 10000; font-weight: 500;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        @media (max-width: 768px) {
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #1a1a1a; flex-direction: column; padding: 1rem; gap: 1rem; }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; }
+            .hero-content h1 { font-size: 1.5rem; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; }
+            .about-stats { grid-template-columns: 1fr; }
+            .hero-slide { flex: 0 0 260px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo"><span>✦</span> فروشگاه لوازم خیاطی بزرگ نیمروز</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">صفحه اصلی</a></li>
+                <li><a href="#products">محصولات</a></li>
+                <li><a href="#gallery">گالری</a></li>
+                <li><a href="#about">درباره ما</a></li>
+                <li><a href="#contact">تماس با ما</a></li>
+            </ul>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </nav>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <h1>فروشگاه <span>لوازم خیاطی بزرگ نیمروز</span></h1>
+            <p>مجموعه‌ای بی‌نظیر از لوازم تزئینی، نگین، پولک، نوارهای خیاطی و زیورآلات سنتی با بهترین کیفیت و قیمت</p>
+            <a href="https://wa.me/93796328900" target="_blank" class="btn btn-whatsapp">💬 سفارش در واتساپ</a>
+        </div>
+        <div class="hero-slider">
+            <div class="hero-slide"><img src="1000190456.jpg" alt="دستبند نقره‌ای"></div>
+            <div class="hero-slide"><img src="1000190454.jpg" alt="دستبند طلایی"></div>
+            <div class="hero-slide"><img src="1000190448.jpg" alt="پولک‌های رنگی"></div>
+            <div class="hero-slide"><img src="1000190436.jpg" alt="گلدوزی سنتی"></div>
+            <div class="hero-slide"><img src="1000190424.jpg" alt="نوار نگین‌دار"></div>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature-card"><div class="feature-icon">🚚</div><h3>ارسال سریع</h3><p>ارسال به سراسر کشور در کوتاه‌ترین زمان</p></div>
+            <div class="feature-card"><div class="feature-icon">✨</div><h3>کیفیت عالی</h3><p>محصولات درجه یک با ضمانت اصالت</p></div>
+            <div class="feature-card"><div class="feature-icon">💰</div><h3>قیمت مناسب</h3><p>بهترین قیمت بازار با تضمین رضایت</p></div>
+            <div class="feature-card"><div class="feature-icon">📞</div><h3>مشاوره رایگان</h3><p>پشتیبانی و راهنمایی ۷ روز هفته</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="products" id="products">
+    <div class="container">
+        <h2 class="section-title">محصولات <span>پرفروش</span></h2>
+        <p class="section-subtitle">برخی از محصولات متنوع فروشگاه نیمروز</p>
+        <div class="products-grid">
+            <div class="product-card"><div class="product-badge">پرفروش</div><div class="product-img"><img src="1000190456.jpg" alt="دستبند نقره‌ای مهره‌دار"></div><div class="product-info"><h3>دستبند نقره‌ای مهره‌دار</h3><p class="product-desc">دستبندهای زیبا با مهره‌های رنگی و آویزهای فلزی</p><div class="product-footer"><span class="price">تماس بگیرید</span><button class="btn-small" onclick="orderNow('دستبند نقره‌ای مهره‌دار')">سفارش</button></div></div></div>
+            <div class="product-card"><div class="product-badge">جدید</div><div class="product-img"><img src="1000190454.jpg" alt="دستبند طلایی"></div><div class="product-info"><h3>دستبند طلایی مهره‌دار</h3><p class="product-desc">دستبند طلایی با مهره‌های رنگارنگ و آویزهای نقره‌ای</p><div class="product-footer"><span class="price">تماس بگیرید</span><button class="btn-small" onclick="orderNow('دستبند طلایی مهره‌دار')">سفارش</button></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="1000190453.jpg" alt="گل‌های تزئینی"></div><div class="product-info"><h3>گل‌های تزئینی فلزی</h3><p class="product-desc">گل‌های فلزی نقره‌ای و طلایی برای تزیین لباس و مانتو</p><div class="product-footer"><span class="price">تماس بگیرید</span><button class="btn-small" onclick="orderNow('گل‌های تزئینی فلزی')">سفارش</button></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="1000190448.jpg" alt="پولک و نخ تزئینی"></div><div class="product-info"><h3>پولک و نخ‌های تزئینی</h3><p class="product-desc">انواع پولک، نخ‌های براق و نوارهای تزئینی رنگی</p><div class="product-footer"><span class="price">تماس بگیرید</span><button class="btn-small" onclick="orderNow('پولک و نخ‌های تزئینی')">سفارش</button></div></div></div>
+            <div class="product-card"><div class="product-badge">پرفروش</div><div class="product-img"><img src="1000190449.jpg" alt="گلدوزی رنگی"></div><div class="product-info"><h3>گل‌های گلدوزی شده</h3><p class="product-desc">گل‌های دست‌دوز رنگارنگ با آینه‌کاری برای لباس محلی</p><div class="product-footer"><span class="price">تماس بگیرید</span><button class="btn-small" onclick="orderNow('گل‌های گلدوزی شده')">سفارش</button></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="1000190447.jpg" alt="نوار نگین‌دار"></div><div class="product-info"><h3>نوار نگین‌دار نقره‌ای</h3><p class="product-desc">نوارهای نگین‌دار با کیفیت بالا برای دوخت روی پارچه</p><div class="product-footer"><span class="price">تماس بگیرید</span><button class="btn-small" onclick="orderNow('نوار نگین‌دار نقره‌ای')">سفارش</button></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="1000190442.jpg" alt="گل نگین‌دار"></div><div class="product-info"><h3>گل‌های نگین‌دار نقره‌ای</h3><p class="product-desc">گل‌های فلزی نقره‌ای با نگین‌های درخشان</p><div class="product-footer"><span class="price">تماس بگیرید</span><button class="btn-small" onclick="orderNow('گل‌های نگین‌دار نقره‌ای')">سفارش</button></div></div></div>
+            <div class="product-card"><div class="product-badge">ویژه</div><div class="product-img"><img src="1000190436.jpg" alt="گلدوزی سنتی"></div><div class="product-info"><h3>گلدوزی‌های سنتی</h3><p class="product-desc">محصولات دستباف سنتی و قومی با منجوق و مروارید</p><div class="product-footer"><span class="price">تماس بگیرید</span><button class="btn-small" onclick="orderNow('گلدوزی‌های سنتی')">سفارش</button></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="1000190426.jpg" alt="نوار نگین‌دار رول"></div><div class="product-info"><h3>نوار نگین‌دار رولی</h3><p class="product-desc">نوارهای نگین‌دار به صورت رول با قیمت عمده</p><div class="product-footer"><span class="price">تماس بگیرید</span><button class="btn-small" onclick="orderNow('نوار نگین‌دار رولی')">سفارش</button></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="1000190427.jpg" alt="نوار طلایی و نقره‌ای"></div><div class="product-info"><h3>نوار طلایی و نقره‌ای</h3><p class="product-desc">نوارهای براق طلایی و نقره‌ای با نگین‌های ریز</p><div class="product-footer"><span class="price">تماس بگیرید</span><button class="btn-small" onclick="orderNow('نوار طلایی و نقره‌ای')">سفارش</button></div></div></div>
+            <div class="product-card"><div class="product-badge">جدید</div><div class="product-img"><img src="1000190428.jpg" alt="دستبند آویزدار"></div><div class="product-info"><h3>دستبند آویزدار نقره‌ای</h3><p class="product-desc">دستبندهای نقره‌ای با مهره‌های رنگی و آویزهای زیبا</p><div class="product-footer"><span class="price">تماس بگیرید</span><button class="btn-small" onclick="orderNow('دستبند آویزدار نقره‌ای')">سفارش</button></div></div></div>
+            <div class="product-card"><div class="product-img"><img src="1000190424.jpg" alt="نوار آویزدار"></div><div class="product-info"><h3>نوار نگین‌دار آویزدار</h3><p class="product-desc">نوارهای نگین‌دار با آویزهای قطره‌ای درخشان</p><div class="product-footer"><span class="price">تماس بگیرید</span><button class="btn-small" onclick="orderNow('نوار نگین‌دار آویزدار')">سفارش</button></div></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="gallery" id="gallery">
+    <div class="container">
+        <h2 class="section-title">گالری <span>محصولات</span></h2>
+        <p class="section-subtitle">تصاویر بیشتر از فروشگاه نیمروز</p>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="1000190443.jpg" alt="گل نقره‌ای"></div>
+            <div class="gallery-item"><img src="1000190425.jpg" alt="نوار مرواریدی"></div>
+            <div class="gallery-item"><img src="1000190395.jpg" alt="نوار آویزدار"></div>
+            <div class="gallery-item"><img src="1000175610.jpg" alt="نگین اشکی"></div>
+            <div class="gallery-item"><img src="1000175601.jpg" alt="نگین‌های فلزی"></div>
+            <div class="gallery-item"><img src="1000190448.jpg" alt="پولک"></div>
+        </div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2>درباره <span>فروشگاه بزرگ نیمروز</span></h2>
+                <p>فروشگاه لوازم خیاطی بزرگ نیمروز با سال‌ها سابقه درخشان، یکی از معتبرترین مراکز فروش لوازم تزئینی، نگین، پولک، نوارهای خیاطی و محصولات سنتی در منطقه است.</p>
+                <p>ما همواره تلاش می‌کنیم بهترین و باکیفیت‌ترین محصولات را با مناسب‌ترین قیمت در اختیار هنرمندان، خیاط‌ها و علاقه‌مندان به صنایع دستی قرار دهیم.</p>
+                <div class="about-stats">
+                    <div class="stat"><div class="stat-number">۱۰+</div><div class="stat-label">سال تجربه</div></div>
+                    <div class="stat"><div class="stat-number">۵۰۰+</div><div class="stat-label">مشتری</div></div>
+                    <div class="stat"><div class="stat-number">۲۰۰+</div><div class="stat-label">محصول</div></div>
+                </div>
+            </div>
+            <div class="about-img"><img src="1000190436.jpg" alt="گلدوزی سنتی"></div>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="container">
+        <h2 class="section-title">تماس <span>با ما</span></h2>
+        <p class="section-subtitle">برای سفارش و استعلام قیمت با ما در ارتباط باشید</p>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>📍 اطلاعات تماس</h3>
+                <div class="contact-item"><div class="icon">📍</div><div><strong>آدرس فروشگاه</strong><span>کوچه زنانه مارکیت گفتان فروشان، دروازه اول مارکیت، بغل احمدی سنتر</span></div></div>
+                <div class="contact-item"><div class="icon">📞</div><div><strong>شماره تماس / واتساپ</strong><a href="tel:+93796328900" dir="ltr">0796 32 89 00</a></div></div>
+                <div class="contact-item"><div class="icon">⏰</div><div><strong>ساعت کاری</strong><span>هر روز از صبح تا شب</span></div></div>
+                <div class="contact-item"><div class="icon">💬</div><div><strong>پشتیبانی واتساپ</strong><span>پاسخگویی سریع در واتساپ</span></div></div>
+            </div>
+            <div class="contact-form">
+                <h3 style="margin-bottom:1rem;">📩 فرم سفارش</h3>
+                <form onsubmit="submitForm(event)">
+                    <div class="form-group"><label>نام و نام خانوادگی</label><input type="text" placeholder="نام خود را وارد کنید" required></div>
+                    <div class="form-group"><label>شماره تماس</label><input type="tel" placeholder="مثلاً: 079xxxxxxx" required></div>
+                    <div class="form-group"><label>نام محصول یا سفارش</label><textarea placeholder="محصول مورد نظر خود را بنویسید..." required></textarea></div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">📨 ارسال سفارش</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>✦ فروشگاه بزرگ نیمروز</h4>
+                <p>ارائه‌دهنده باکیفیت‌ترین لوازم تزئینی خیاطی، نگین، پولک و محصولات سنتی</p>
+                <div class="social-links">
+                    <a href="https://wa.me/93796328900" target="_blank" title="واتساپ">💬</a>
+                    <a href="tel:+93796328900" title="تماس">📞</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>دسترسی سریع</h4>
+                <a href="#home">صفحه اصلی</a>
+                <a href="#products">محصولات</a>
+                <a href="#gallery">گالری</a>
+                <a href="#contact">تماس با ما</a>
+            </div>
+            <div class="footer-col">
+                <h4>محصولات ما</h4>
+                <a href="#products">نگین و پولک</a>
+                <a href="#products">نوارهای تزئینی</a>
+                <a href="#products">گل‌های فلزی</a>
+                <a href="#products">گلدوزی سنتی</a>
+            </div>
+            <div class="footer-col">
+                <h4>تماس</h4>
+                <a href="tel:+93796328900" dir="ltr">0796 32 89 00</a>
+                <span style="color:rgba(255,255,255,0.7);font-size:0.9rem;line-height:2;">کوچه زنانه مارکیت گفتان فروشان<br>دروازه اول مارکیت، بغل احمدی سنتر</span>
+            </div>
+        </div>
+        <div class="copyright">© فروشگاه لوازم خیاطی بزرگ نیمروز - تمامی حقوق محفوظ است.</div>
+    </div>
+</footer>
+
+<a href="https://wa.me/93796328900" target="_blank" class="whatsapp-float" title="چت در واتساپ">💬</a>
+<button class="scroll-top" id="scrollTop" onclick="scrollToTop()">↑</button>
+<div class="toast" id="toast"></div>
+
+<script>
+    function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+    window.addEventListener('scroll', function() { document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400); });
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); document.getElementById('navLinks').classList.remove('active'); }
+        });
+    });
+    function orderNow(product) {
+        const msg = encodeURIComponent('سلام، من درباره محصول "' + product + '" از سایت فروشگاه نیمروز سوال دارم.');
+        window.open('https://wa.me/93796328900?text=' + msg, '_blank');
+    }
+    function submitForm(e) {
+        e.preventDefault();
+        const toast = document.getElementById('toast');
+        toast.textContent = '✅ سفارش شما ثبت شد! به زودی با شماره 0796328900 تماس می‌گیریم.';
+        toast.classList.add('show');
+        e.target.reset();
+        setTimeout(() => toast.classList.remove('show'), 4000);
+    }
+</script>
+
+</body>
+</html>
